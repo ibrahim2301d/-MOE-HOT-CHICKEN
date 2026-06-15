@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moe's Hot Chicken - Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: white; overflow-x: hidden; width: 100%; position: relative; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden w-full relative bg-zinc-950">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-[100] bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2 group">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-lg sm:text-2xl md:text-3xl font-bold tracking-widest text-white uppercase whitespace-nowrap">
+                            MOE'S <span class="text-orange-600 text-xs sm:text-lg md:text-xl">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Home</a>
+                    <a href="menu.html" class="text-sm font-bold uppercase tracking-wide transition-colors text-orange-600">Menu</a>
+                    <a href="about.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">About</a>
+                    <a href="gallery.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Gallery</a>
+                    <a href="contact.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Contact</a>
+
+                    <a href="cart.html" class="ml-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-zinc-300 hover:text-orange-500">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span id="cart-count" class="ml-1 text-xs bg-orange-600 text-white rounded-full px-2 py-0.5">0</span>
+                    </a>
+
+                    <a href="reservation.html" class="ml-4 px-6 py-2.5 bg-orange-600 text-white text-sm font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors flex items-center gap-2">
+                        Order Now
+                    </a>
+                </nav>
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-zinc-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Home</a>
+                <a href="menu.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-orange-600 bg-zinc-900">Menu</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">About</a>
+                <a href="gallery.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Gallery</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Contact</a>
+                <div class="pt-4">
+                    <a href="reservation.html" class="block w-full text-center px-6 py-3 bg-orange-600 text-white font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors">
+                        Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+     <!-- Hero Section -->
+        <section class="relative h-[60vh] flex items-center justify-center mt-0">
+            <div class="absolute inset-0 z-0 bg-black">
+                <img src="menu.webp" class="object-cover w-full h-full opacity-50" alt="Restaurant interior" />
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+            </div>
+            <div class="relative z-10 text-center text-white px-4">
+                <h1 class="font-oswald text-5xl md:text-6xl lg:text-8xl font-bold mb-4 tracking-widest uppercase text-white drop-shadow-xl">Our <span class="text-orange-600 block md:inline">Story</span></h1>
+                <p class="text-lg md:text-xl font-bold tracking-wide max-w-2xl mx-auto text-zinc-300 uppercase">
+                   Explore our signature hot chicken, handcrafted burgers, loaded pizzas, BBQ favorites, and more.
+                </p>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            
+            <!-- Category: Burgers -->
+            <div class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <h2 class="font-oswald text-4xl font-bold tracking-widest uppercase text-white">Sandwiches & Burgers</h2>
+        <div class="flex-1 h-px bg-zinc-800"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- 1 Zinger Burger -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="zinger buger.jpg"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase tracking-wide text-white">Zinger Burger</h3>
+                <span class="text-orange-500 font-bold text-xl">$5.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Crispy chicken fillet, lettuce, mayo & soft bun.</p>
+            <button onclick="addToCart('Zinger Burger',5.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 2 Chicken Burger -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Chicken Burger.jpg"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase tracking-wide text-white">Chicken Burger</h3>
+                <span class="text-orange-500 font-bold text-xl">$4.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Grilled chicken, fresh lettuce, tomato & creamy sauce.</p>
+            <button onclick="addToCart('Chicken Burger',4.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 3 Beef Burger -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="beef burger.jpg"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase tracking-wide text-white">Beef Burger</h3>
+                <span class="text-orange-500 font-bold text-xl">$6.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Juicy beef patty, cheese, pickles & special sauce.</p>
+            <button onclick="addToCart('Beef Burger',6.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 4 Double Cheese Burger -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?q=80&w=1470&auto=format&fit=crop"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase tracking-wide text-white">Double Cheese Burger</h3>
+                <span class="text-orange-500 font-bold text-xl">$7.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Double beef, double cheese, loaded flavor explosion.</p>
+            <button onclick="addToCart('Double Cheese Burger',7.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 5 BBQ Burger -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ burger.jpg"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase tracking-wide text-white">BBQ Burger</h3>
+                <span class="text-orange-500 font-bold text-xl">$6.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Smoky BBQ sauce, crispy onions & grilled beef patty.</p>
+            <button onclick="addToCart('BBQ Burger',6.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 6 Spicy Jalapeno Burger -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Jalapeno Burger.jpg"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase tracking-wide text-white">Jalapeno Burger</h3>
+                <span class="text-orange-500 font-bold text-xl">$6.79</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Spicy jalapenos, beef patty & melted cheese heat blast.</p>
+            <button onclick="addToCart('Jalapeno Burger',6.79)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest transition-colors flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+</div>
+
+            <!-- Category: Rolls -->
+         <div class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <h2 class="font-oswald text-4xl font-bold tracking-widest uppercase text-white">Rolls & Wraps</h2>
+        <div class="flex-1 h-px bg-zinc-800"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- 1 Zinger Roll -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Zinger Roll.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Zinger Roll</h3>
+                <span class="text-orange-500 font-bold text-xl">$4.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Crispy zinger chicken wrapped in soft tortilla with mayo.</p>
+            <button onclick="addToCart('Zinger Roll',4.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 2 Chicken Shawarma Roll -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Chicken Shawarma Rolll.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Chicken Shawarma Roll</h3>
+                <span class="text-orange-500 font-bold text-xl">$3.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Juicy grilled chicken, garlic sauce & pickles wrapped fresh.</p>
+            <button onclick="addToCart('Chicken Shawarma Roll',3.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 3 Beef Wrap -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Beef Wrap.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Beef Wrap</h3>
+                <span class="text-orange-500 font-bold text-xl">$5.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Tender beef strips, cheese & smoky sauce in a wrap.</p>
+            <button onclick="addToCart('Beef Wrap',5.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 4 Spicy Chicken Roll -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Spicy Chicken Roll.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Spicy Chicken Roll</h3>
+                <span class="text-orange-500 font-bold text-xl">$4.79</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Hot spicy chicken, chili mayo & crunchy lettuce wrap.</p>
+            <button onclick="addToCart('Spicy Chicken Roll',4.79)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 5 BBQ Chicken Roll -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Chicken Roll.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Chicken Roll</h3>
+                <span class="text-orange-500 font-bold text-xl">$5.29</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Smoky BBQ chicken, onions & creamy sauce wrap.</p>
+            <button onclick="addToCart('BBQ Chicken Roll',5.29)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 6 Crispy Veg Roll -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Crispy Veg Roll.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Crispy Veg Roll</h3>
+                <span class="text-orange-500 font-bold text-xl">$3.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Crispy vegetables, sauces & fresh wrap crunch.</p>
+            <button onclick="addToCart('Crispy Veg Roll',3.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+</div>
+
+            <!-- Category: Pizzas -->
+            <div class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <h2 class="font-oswald text-4xl font-bold tracking-widest uppercase text-white">Pizzas</h2>
+        <div class="flex-1 h-px bg-zinc-800"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- 1 Pepperoni -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Pepperoni Pizza.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Pepperoni Pizza</h3>
+                <span class="text-orange-500 font-bold text-xl">$8.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Classic pepperoni, mozzarella cheese & rich tomato sauce.</p>
+            <button onclick="addToCart('Pepperoni Pizza',8.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 2 Chicken Tikka -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Chicken Tikka Pizza.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Chicken Tikka Pizza</h3>
+                <span class="text-orange-500 font-bold text-xl">$9.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Spicy tikka chicken, onions & creamy cheese blend.</p>
+            <button onclick="addToCart('Chicken Tikka Pizza',9.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 3 BBQ Chicken -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Chicken Pizza.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Chicken Pizza</h3>
+                <span class="text-orange-500 font-bold text-xl">$9.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Smoky BBQ chicken, onions & melted mozzarella cheese.</p>
+            <button onclick="addToCart('BBQ Chicken Pizza',9.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 4 Veggie Pizza -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Veggie Pizza.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Veggie Pizza</h3>
+                <span class="text-orange-500 font-bold text-xl">$7.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Fresh vegetables, olives, capsicum & cheese overload.</p>
+            <button onclick="addToCart('Veggie Pizza',7.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 5 Cheese Burst -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Cheese Burst Pizza.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Cheese Burst Pizza</h3>
+                <span class="text-orange-500 font-bold text-xl">$10.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Extra cheese layer with creamy molten cheese filling.</p>
+            <button onclick="addToCart('Cheese Burst Pizza',10.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 6 Spicy Chicken -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="Spicy Chicken Pizza.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">Spicy Chicken Pizza</h3>
+                <span class="text-orange-500 font-bold text-xl">$9.79</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Hot spicy chicken, jalapenos & fiery sauce kick.</p>
+            <button onclick="addToCart('Spicy Chicken Pizza',9.79)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+</div>
+            
+ <div class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <h2 class="font-oswald text-4xl font-bold tracking-widest uppercase text-white">BBQ Items</h2>
+        <div class="flex-1 h-px bg-zinc-800"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- 1 BBQ Chicken Tikka -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Chicken Tikka.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Chicken Tikka</h3>
+                <span class="text-orange-500 font-bold text-xl">$5.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Smoky grilled chicken tikka with BBQ seasoning.</p>
+            <button onclick="addToCart('BBQ Chicken Tikka',5.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 2 BBQ Chicken Boti -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Chicken Boti.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Chicken Boti</h3>
+                <span class="text-orange-500 font-bold text-xl">$6.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Juicy grilled chicken cubes with smoky BBQ glaze.</p>
+            <button onclick="addToCart('BBQ Chicken Boti',6.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 3 BBQ Seekh Kebab -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Seekh Kebab.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Seekh Kebab</h3>
+                <span class="text-orange-500 font-bold text-xl">$5.49</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Spiced minced meat kebabs grilled on open flame.</p>
+            <button onclick="addToCart('BBQ Seekh Kebab',5.49)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 4 BBQ Chicken Wings -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Chicken WingsS.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Chicken Wings</h3>
+                <span class="text-orange-500 font-bold text-xl">$5.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Smoky wings coated with rich BBQ sauce.</p>
+            <button onclick="addToCart('BBQ Chicken Wings',5.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 5 BBQ Grilled Chicken -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Grilled Chicken.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Grilled Chicken</h3>
+                <span class="text-orange-500 font-bold text-xl">$6.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Charcoal grilled chicken with smoky BBQ flavor.</p>
+            <button onclick="addToCart('BBQ Grilled Chicken',6.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+        <!-- 6 BBQ Platter -->
+        <div class="bg-zinc-900 border border-zinc-800 p-6 flex flex-col group hover:border-orange-600 transition-colors">
+            <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                <img src="BBQ Platter.jfif"
+                    class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="flex justify-between items-start mb-2">
+                <h3 class="font-oswald text-2xl font-bold uppercase text-white">BBQ Platter</h3>
+                <span class="text-orange-500 font-bold text-xl">$11.99</span>
+            </div>
+            <p class="text-zinc-400 text-sm mb-6 flex-grow">Mixed BBQ chicken, wings & kebabs combo platter.</p>
+            <button onclick="addToCart('BBQ Platter',11.99)"
+                class="w-full py-3 bg-zinc-800 hover:bg-orange-600 text-white font-bold uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="plus" class="w-5 h-5"></i> Add to Cart
+            </button>
+        </div>
+
+    </div>
+</div>
+</div>
+    </div>
+
+    <!-- Footer -->
+          <footer class="bg-black border-t border-zinc-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 group mb-6">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-3xl text-white font-bold tracking-widest uppercase">
+                            MOE'S <span class="text-orange-600 text-xl block mt-1">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        Authentic Nashville style hot chicken. Fire up your taste buds!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Explore</h3>
+                    <ul class="space-y-4">
+                        <li><a href="menu.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Menu</a></li>
+                        <li><a href="about.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Our Story</a></li>
+                        <li><a href="gallery.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Gallery</a></li>
+                        <li><a href="contact.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Visit Us</h3>
+                    <ul class="space-y-4 text-zinc-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-orange-600 shrink-0 mt-0.5"></i>
+                            <span>Sport On, 3 Block, near Bagh Ibn E Qasim, Block 3 Clifton, Karachi, 75600, Pakistan<br />
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>03028996999</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>moeshotchicken@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Hours</h3>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li class="flex justify-between border-b border-zinc-800 pb-2">                                                    <li class="flex justify-between border-b border-zinc-800 pb-2 pt-2">
+
+                            <span>Mon</span>
+                            <span>Closed</span>
+                        </li>                                     
+                            <li class="flex justify-between pt-2">
+
+                            <span>Tuesday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Wednesday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Thursday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Friday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Saturday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Sunday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-zinc-900 text-center text-zinc-500 text-xs uppercase tracking-wide">
+                <p>&copy; 2026 Moe's Hot Chicken. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/15559876543" target="_blank" rel="noopener noreferrer" class="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 hover:shadow-[#25D366]/50 transition-all duration-300 group" aria-label="Order on WhatsApp">
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 md:w-8 md:h-8">
+            <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c-.002 2.083.535 4.113 1.554 5.914L0 24l6.452-1.689c1.745.922 3.705 1.411 5.69 1.412h.005c6.582 0 11.942-5.335 11.945-11.894.001-3.176-1.226-6.166-3.473-8.412zm-8.475 18.256h-.003c-1.748-.001-3.468-.465-4.97-1.344l-.356-.211-3.693.967.985-3.585-.232-.365C2.457 15.65 1.946 13.805 1.948 11.89c.002-5.525 4.542-10.021 10.103-10.023 2.695.001 5.228 1.036 7.132 2.94 1.902 1.901 2.949 4.432 2.948 7.126-.002 5.524-4.542 10.02-10.086 10.022zm5.541-7.532c-.304-.151-1.795-.877-2.073-.978-.278-.101-.481-.151-.684.151-.202.302-.781.977-.957 1.176-.176.2-.352.226-.656.075-.304-.151-1.282-.469-2.441-1.494-.903-.799-1.512-1.785-1.689-2.088-.177-.302-.019-.465.132-.616.136-.136.304-.352.455-.528.151-.176.202-.302.304-.503.102-.2.051-.377-.025-.528-.076-.151-.684-1.632-.937-2.235-.246-.588-.497-.508-.684-.517-.177-.008-.38-.01-.582-.01-.203 0-.532.075-.811.377-.278.302-1.062 1.026-1.062 2.502 0 1.476 1.087 2.902 1.239 3.103.151.2 2.115 3.224 5.125 4.526.717.309 1.277.493 1.714.631.718.228 1.372.195 1.888.118.583-.087 1.795-.724 2.048-1.425.253-.701.253-1.303.177-1.425-.076-.123-.278-.198-.582-.35z"/>
+        </svg>
+        <span class="absolute right-16 md:right-20 bg-zinc-900 border border-zinc-800 text-white text-xs md:text-sm font-bold uppercase tracking-wide py-2 px-3 md:px-4 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap hidden sm:block">
+            Order via WhatsApp
+        </span>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+    <style>
+        .animate-scroll {
+            animation: scroll 25s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% / 2)); }
+        }
+    </style>
+    <script src="js/cart.js"></script>
+</body>
+</html>

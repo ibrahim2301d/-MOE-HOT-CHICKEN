@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moe's Hot Chicken - Order / Reservation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: white; overflow-x: hidden; width: 100%; position: relative; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden w-full relative bg-zinc-950">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-[100] bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2 group">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-lg sm:text-2xl md:text-3xl font-bold tracking-widest text-white uppercase whitespace-nowrap">
+                            MOE'S <span class="text-orange-600 text-xs sm:text-lg md:text-xl">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Home</a>
+                    <a href="menu.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Menu</a>
+                    <a href="about.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">About</a>
+                    <a href="gallery.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Gallery</a>
+                    <a href="contact.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Contact</a>
+                    
+                    <a href="reservation.html" class="ml-4 px-6 py-2.5 bg-orange-600 text-white text-sm font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors flex items-center gap-2">
+                        Order Now
+                    </a>
+                </nav>
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-zinc-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Home</a>
+                <a href="menu.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Menu</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">About</a>
+                <a href="gallery.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Gallery</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Contact</a>
+                <div class="pt-4">
+                    <a href="reservation.html" class="block w-full text-center px-6 py-3 bg-orange-600 text-white font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors">
+                        Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="min-min-h-[100dvh] pt-20 flex flex-col lg:flex-row bg-zinc-950 text-white">
+        <!-- Left side Form -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center py-12 sm:py-20 px-4 sm:px-12 lg:px-24">
+            <div class="w-full max-w-md">
+                <div class="mb-12">
+                    <h1 class="font-oswald font-bold tracking-widest uppercase text-4xl sm:text-5xl text-white mb-4">Book a Table</h1>
+                    <p class="text-zinc-400 font-medium text-sm sm:text-base">
+                        Join us for a fiery dining experience. Have a large party or catering inquiry? Drop us a line first!
+                    </p>
+                </div>
+
+                <form class="space-y-6" id="reservationForm" onsubmit="event.preventDefault(); alert('Reservation Requested! We will contact you shortly.');">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="firstName" class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">First Name</label>
+                            <input type="text" id="firstName" required class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors" />
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">Last Name</label>
+                            <input type="text" id="lastName" required class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">Email Address</label>
+                        <input type="email" id="email" required class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors" />
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">Phone Number</label>
+                        <input type="tel" id="phone" required class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors" />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="date" class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">Date</label>
+                            <input type="date" id="date" required class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors [&::-webkit-calendar-picker-indicator]:filter-invert" />
+                        </div>
+                        <div>
+                            <label for="time" class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">Time</label>
+                            <input type="time" id="time" required class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors [&::-webkit-calendar-picker-indicator]:filter-invert" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-widest text-zinc-400 mb-2">Number of Guests</label>
+                        <div class="relative">
+                            <select id="guests" class="w-full bg-zinc-900 border border-zinc-800 text-white px-4 py-3 focus:outline-none focus:border-orange-600 focus:ring-1 focus:ring-orange-600 transition-colors appearance-none">
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People</option>
+                                <option value="6">6+ People</option>
+                            </select>
+                            <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-zinc-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-orange-600 hover:bg-orange-500 text-white font-bold uppercase tracking-widest py-4 mt-4 transition-colors">
+                        Request Reservation
+                    </button>
+                    <p class="text-xs text-zinc-500 text-center mt-4">
+                        For parties larger than 6, please contact us directly.
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right side Image -->
+        <div class="hidden lg:block lg:w-1/2 relative bg-black border-l border-zinc-900">
+            <div class="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/20 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1374&auto=format&fit=crop" alt="Restaurant Atmosphere" class="object-cover w-full h-full opacity-60" />
+            
+            <!-- Vibe Quote -->
+            <div class="absolute bottom-24 right-24 z-20 max-w-sm">
+                <div class="bg-black/80 backdrop-blur-sm border border-zinc-800 p-8">
+                    <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 mb-6"></i>
+                    <p class="text-white font-oswald text-2xl tracking-wide uppercase leading-tight">
+                        "The perfect blend of Southern hospitality and unapologetic heat."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Set min date to today for reservation form
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    </script>
+      <footer class="bg-black border-t border-zinc-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 group mb-6">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-3xl text-white font-bold tracking-widest uppercase">
+                            MOE'S <span class="text-orange-600 text-xl block mt-1">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        Authentic Nashville style hot chicken. Fire up your taste buds!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Explore</h3>
+                    <ul class="space-y-4">
+                        <li><a href="menu.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Menu</a></li>
+                        <li><a href="about.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Our Story</a></li>
+                        <li><a href="gallery.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Gallery</a></li>
+                        <li><a href="contact.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Visit Us</h3>
+                    <ul class="space-y-4 text-zinc-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-orange-600 shrink-0 mt-0.5"></i>
+                            <span>123 Fire Lane<br />Nashville, TN 37203</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>(555) 987-6543</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>hello@moeshotchicken.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Hours</h3>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li class="flex justify-between border-b border-zinc-800 pb-2">
+                            <span>Mon-Thu</span>
+                            <span>11am - 10pm</span>
+                        </li>
+                        <li class="flex justify-between border-b border-zinc-800 pb-2 pt-2">
+                            <span>Fri-Sat</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Sunday</span>
+                            <span>12pm - 9pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-zinc-900 text-center text-zinc-500 text-xs uppercase tracking-wide">
+                <p>&copy; 2026 Moe's Hot Chicken. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

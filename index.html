@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moe's Hot Chicken - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: white; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-[100] bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2 group">
+                        <i data-lucide="flame" class="w-8 h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-xl sm:text-2xl md:text-3xl font-bold tracking-widest text-white uppercase whitespace-nowrap">
+                            MOE'S <span class="text-orange-600 text-sm sm:text-lg md:text-xl">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide transition-colors text-orange-600">Home</a>
+                    <a href="menu.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Menu</a>
+                    <a href="about.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">About</a>
+                    <a href="gallery.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Gallery</a>
+                    <a href="contact.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Contact</a>
+                    
+                    <a href="reservation.html" class="ml-4 px-6 py-2.5 bg-orange-600 text-white text-sm font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors flex items-center gap-2">
+                        Order Now
+                    </a>
+                </nav>
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-zinc-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-orange-600 bg-zinc-900">Home</a>
+                <a href="menu.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Menu</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">About</a>
+                <a href="gallery.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Gallery</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Contact</a>
+                <div class="pt-4">
+                    <a href="reservation.html" class="block w-full text-center px-6 py-3 bg-orange-600 text-white font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors">
+                        Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden bg-black">
+        <div class="absolute inset-0 z-0 bg-black">
+            <div class="absolute inset-0 overflow-hidden opacity-60">
+                <video class="absolute inset-0 w-full h-full object-cover pointer-events-none" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg">
+                    <source src="hero.mp4" type="video/mp4">
+                    <!-- Fallback image/text -->
+                </video>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-black/30"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16 animate-fade-in-up">
+            <h1 class="font-oswald text-5xl sm:text-6xl md:text-8xl text-white font-bold tracking-widest uppercase mb-6 drop-shadow-2xl">
+                Taste The <span class="text-orange-600 block md:inline">Fire</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-2xl text-zinc-300 mb-10 font-bold max-w-2xl mx-auto tracking-wide drop-shadow-lg uppercase">
+                Authentic Nashville Style Hot Chicken.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="menu.html" class="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-orange-600 text-white text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-orange-500 transition-colors text-center">
+                    View Menu
+                </a>
+                <a href="reservation.html" class="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-transparent border-2 border-white text-white text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-colors text-center">
+                    Order Now
+                </a>
+            </div>
+        </div>
+    
+    </section>
+
+    <!-- Top Sellers / Menu Highlights -->
+    <section class="py-24 bg-zinc-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                <div>
+                    <h2 class="font-oswald text-4xl md:text-5xl font-bold tracking-wider uppercase text-white mb-4">Fan Favorites</h2>
+                    <p class="text-zinc-400 text-lg uppercase tracking-wide font-bold max-w-2xl">
+                        Our most popular dishes crispy, flavorful, and carefully seasoned.
+                    </p>
+                </div>
+                <a href="menu.html" class="inline-flex items-center gap-2 text-orange-500 font-bold uppercase tracking-widest hover:text-orange-400 transition-colors">
+                    Full Menu
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-6 group hover:border-orange-600 transition-colors">
+                    <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1470&auto=format&fit=crop" alt="Hot Chicken Sandwich" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div class="absolute top-4 right-4 bg-orange-600 text-white text-xs font-bold px-3 py-1 uppercase tracking-widest">
+                            BEST SELLER
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-oswald text-2xl font-bold text-white uppercase tracking-wide">Hot Chicken Sandwich</h3>
+                        <span class="text-orange-500 font-bold text-xl">$5.49</span>
+                    </div>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+                        Crispy hot chicken breast, coleslaw, pickles, and our secret sauce on a brioche bun.
+                    </p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-6 group hover:border-orange-600 transition-colors">
+                    <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                        <img src="Zinger Roll.jfif" alt="Zinger Roll" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-oswald text-2xl font-bold text-white uppercase tracking-wide">Zinger Roll</h3>
+                        <span class="text-orange-500 font-bold text-xl">$4.49</span>
+                    </div>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+                        Crispy zinger chicken strips, lettuce, and secret sauce in a toasted wrap.
+                    </p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-6 group hover:border-orange-600 transition-colors">
+                    <div class="relative h-64 mb-6 overflow-hidden bg-black">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1470&auto=format&fit=crop" alt="Spicy Max Pizza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div class="absolute top-4 right-4 bg-zinc-800 text-white text-xs font-bold px-3 py-1 uppercase tracking-widest border border-zinc-700">
+                            NEW
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-oswald text-2xl font-bold text-white uppercase tracking-wide">Spicy Max Pizza</h3>
+                        <span class="text-orange-500 font-bold text-xl">$12.99</span>
+                    </div>
+                    <p class="text-zinc-400 text-sm mb-6 leading-relaxed">
+                        Hot chicken chunks, jalapenos, chili flakes, mozzarella, and spicy sauce base.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Vibe Section -->
+    <section class="py-24 bg-black border-y border-zinc-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="flex-1 text-center lg:text-left">
+                    <h2 class="font-oswald text-5xl md:text-7xl font-bold tracking-widest uppercase text-white mb-6">
+                        More Than <br/><span class="text-orange-600">Just Chicken</span>
+                    </h2>
+                    <p class="text-zinc-400 text-lg md:text-xl font-medium leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">
+                        We don't just fry chicken; we craft an experience. Hand breaded daily, spiced to perfection from mild to Reaper, and served hot, fresh, and uncompromising.
+                    </p>
+                    <a href="about.html" class="inline-flex items-center gap-2 uppercase tracking-widest font-bold text-white border-b-2 border-orange-600 pb-1 hover:text-orange-500 transition-colors">
+                        Read Our Story
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <div class="flex-1 relative w-full">
+                    <div class="relative h-[500px] w-full max-w-md mx-auto">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=1470&auto=format&fit=crop" alt="Delicious hot chicken" class="w-full h-full object-cover ring-4 ring-zinc-800" />
+                        <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-orange-600 rounded-full mix-blend-multiply blur-3xl opacity-50"></div>
+                        <div class="absolute -top-8 -right-8 w-48 h-48 bg-red-600 rounded-full mix-blend-multiply blur-3xl opacity-50"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Looping -->
+    <section class="py-24 bg-zinc-950 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-oswald text-4xl md:text-5xl font-bold tracking-wider uppercase text-white">What The Fans Say</h2>
+            </div>
+        </div>
+        
+        <div class="relative flex overflow-x-hidden group">
+            <div class="flex space-x-8 px-4 animate-scroll">
+                <!-- Testimonial 1 -->
+                <div class="w-[80vw] sm:w-[400px] flex-shrink-0 bg-zinc-900 p-8 sm:p-10 border border-zinc-800 relative shadow-2xl">
+                    <div class="flex space-x-1 mb-6 text-orange-600">
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-zinc-300 text-base sm:text-lg italic font-medium leading-relaxed mb-6">Hands down the best hot chicken I've ever had. If you love spice, you have to try this place!</p>
+                    <p class="font-bold text-white tracking-widest uppercase text-xs sm:text-sm">- Josh B.</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="w-[80vw] sm:w-[400px] flex-shrink-0 bg-zinc-900 p-8 sm:p-10 border border-zinc-800 relative shadow-2xl">
+                    <div class="flex space-x-1 mb-6 text-orange-600">
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-zinc-300 text-base sm:text-lg italic font-medium leading-relaxed mb-6">Everything from the zinger rolls to the loaded pizzas are packed with flavor. The fiery ambiance makes the experience even better!</p>
+                    <p class="font-bold text-white tracking-widest uppercase text-xs sm:text-sm">- Sarah M.</p>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="w-[80vw] sm:w-[400px] flex-shrink-0 bg-zinc-900 p-8 sm:p-10 border border-zinc-800 relative shadow-2xl">
+                    <div class="flex space-x-1 mb-6 text-orange-600">
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-zinc-300 text-base sm:text-lg italic font-medium leading-relaxed mb-6">I tried the Reaper level and it was an experience! Great crunch, intense heat, and super juicy. highly recommend.</p>
+                    <p class="font-bold text-white tracking-widest uppercase text-xs sm:text-sm">- Mike R.</p>
+                </div>
+                <!-- Duplicate for looping -->
+                <div class="w-[80vw] sm:w-[400px] flex-shrink-0 bg-zinc-900 p-8 sm:p-10 border border-zinc-800 relative shadow-2xl">
+                    <div class="flex space-x-1 mb-6 text-orange-600">
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-zinc-300 text-base sm:text-lg italic font-medium leading-relaxed mb-6">Hands down the best hot chicken I've ever had. If you love spice, you have to try this place!</p>
+                    <p class="font-bold text-white tracking-widest uppercase text-xs sm:text-sm">- Josh B.</p>
+                </div>
+                <div class="w-[80vw] sm:w-[400px] flex-shrink-0 bg-zinc-900 p-8 sm:p-10 border border-zinc-800 relative shadow-2xl">
+                    <div class="flex space-x-1 mb-6 text-orange-600">
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-zinc-300 text-base sm:text-lg italic font-medium leading-relaxed mb-6">"Everything from the zinger rolls to the loaded pizzas are packed with flavor. The fiery ambiance makes the experience even better!"</p>
+                    <p class="font-bold text-white tracking-widest uppercase text-xs sm:text-sm">- Sarah M.</p>
+                </div>
+                <div class="w-[80vw] sm:w-[400px] flex-shrink-0 bg-zinc-900 p-8 sm:p-10 border border-zinc-800 relative shadow-2xl">
+                    <div class="flex space-x-1 mb-6 text-orange-600">
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 sm:w-5 sm:h-5 fill-current"></i>
+                    </div>
+                    <p class="text-zinc-300 text-base sm:text-lg italic font-medium leading-relaxed mb-6">"I tried the Reaper level and it was an experience! Great crunch, intense heat, and super juicy. highly recommend."</p>
+                    <p class="font-bold text-white tracking-widest uppercase text-xs sm:text-sm">- Mike R.</p>
+                </div>
+            </div>
+            
+            <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-zinc-950 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-zinc-950 to-transparent pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- Footer Area CTA -->
+    <section class="py-24 bg-orange-600 relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1480&auto=format&fit=crop" class="w-full h-full object-cover opacity-10 mix-blend-overlay" alt="texture" />
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+            <h2 class="font-oswald tracking-widest font-bold uppercase text-4xl sm:text-5xl md:text-6xl text-white mb-8 leading-tight drop-shadow-lg">
+                Experience the heat.
+            </h2>
+            <a href="reservation.html" class="inline-block w-full sm:w-auto px-8 sm:px-12 py-5 sm:py-6 bg-black text-white text-sm sm:text-base font-bold tracking-widest uppercase hover:bg-zinc-900 transition-colors shadow-2xl text-center">
+                Order Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+         <footer class="bg-black border-t border-zinc-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 group mb-6">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-3xl text-white font-bold tracking-widest uppercase">
+                            MOE'S <span class="text-orange-600 text-xl block mt-1">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        Authentic Nashville style hot chicken. Fire up your taste buds!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Explore</h3>
+                    <ul class="space-y-4">
+                        <li><a href="menu.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Menu</a></li>
+                        <li><a href="about.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Our Story</a></li>
+                        <li><a href="gallery.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Gallery</a></li>
+                        <li><a href="contact.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Visit Us</h3>
+                    <ul class="space-y-4 text-zinc-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-orange-600 shrink-0 mt-0.5"></i>
+                            <span>Sport On, 3 Block, near Bagh Ibn E Qasim, Block 3 Clifton, Karachi, 75600, Pakistan<br />
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>03028996999</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>moeshotchicken@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Hours</h3>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li class="flex justify-between border-b border-zinc-800 pb-2">                                                    <li class="flex justify-between border-b border-zinc-800 pb-2 pt-2">
+
+                            <span>Mon</span>
+                            <span>Closed</span>
+                        </li>                                     
+                            <li class="flex justify-between pt-2">
+
+                            <span>Tuesday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Wednesday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Thursday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Friday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Saturday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Sunday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-zinc-900 text-center text-zinc-500 text-xs uppercase tracking-wide">
+                <p>&copy; 2026 Moe's Hot Chicken. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/03028996999" target="_blank" rel="noopener noreferrer" class="fixed bottom-4 right-4 md:bottom-8 md:right-8 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-110 hover:shadow-[#25D366]/50 transition-all duration-300 group" aria-label="Order on WhatsApp">
+        <svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 md:w-8 md:h-8">
+            <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c-.002 2.083.535 4.113 1.554 5.914L0 24l6.452-1.689c1.745.922 3.705 1.411 5.69 1.412h.005c6.582 0 11.942-5.335 11.945-11.894.001-3.176-1.226-6.166-3.473-8.412zm-8.475 18.256h-.003c-1.748-.001-3.468-.465-4.97-1.344l-.356-.211-3.693.967.985-3.585-.232-.365C2.457 15.65 1.946 13.805 1.948 11.89c.002-5.525 4.542-10.021 10.103-10.023 2.695.001 5.228 1.036 7.132 2.94 1.902 1.901 2.949 4.432 2.948 7.126-.002 5.524-4.542 10.02-10.086 10.022zm5.541-7.532c-.304-.151-1.795-.877-2.073-.978-.278-.101-.481-.151-.684.151-.202.302-.781.977-.957 1.176-.176.2-.352.226-.656.075-.304-.151-1.282-.469-2.441-1.494-.903-.799-1.512-1.785-1.689-2.088-.177-.302-.019-.465.132-.616.136-.136.304-.352.455-.528.151-.176.202-.302.304-.503.102-.2.051-.377-.025-.528-.076-.151-.684-1.632-.937-2.235-.246-.588-.497-.508-.684-.517-.177-.008-.38-.01-.582-.01-.203 0-.532.075-.811.377-.278.302-1.062 1.026-1.062 2.502 0 1.476 1.087 2.902 1.239 3.103.151.2 2.115 3.224 5.125 4.526.717.309 1.277.493 1.714.631.718.228 1.372.195 1.888.118.583-.087 1.795-.724 2.048-1.425.253-.701.253-1.303.177-1.425-.076-.123-.278-.198-.582-.35z"/>
+        </svg>
+        <span class="absolute right-16 md:right-20 bg-zinc-900 border border-zinc-800 text-white text-xs md:text-sm font-bold uppercase tracking-wide py-2 px-3 md:px-4 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap hidden sm:block">
+            Order via WhatsApp
+        </span>
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Hero cart rendering and actions
+        function renderHeroCart(){
+            const contents = document.getElementById('hero-cart-contents');
+            const subtotalEl = document.getElementById('heroSubtotal');
+            const taxAmountEl = document.getElementById('heroTaxAmount');
+            const discAmountEl = document.getElementById('heroDiscountAmount');
+            const totalEl = document.getElementById('heroTotal');
+            const taxInput = document.getElementById('heroTax');
+            const discInput = document.getElementById('heroDiscount');
+            const panel = document.getElementById('hero-cart-panel');
+            const msg = document.getElementById('heroOrderMsg');
+            if (!contents || !subtotalEl) return;
+            // use getCart from js/cart.js
+            const cart = window.getCart ? window.getCart() : [];
+            if (!cart || cart.length===0){
+                contents.innerHTML = '<p class="text-zinc-500">Cart is empty.</p>';
+                subtotalEl.textContent = '$0.00';
+                taxAmountEl.textContent = '$0.00';
+                discAmountEl.textContent = '$0.00';
+                totalEl.textContent = '$0.00';
+                if(panel) panel.classList.add('hidden');
+                return;
+            }
+            if(panel) panel.classList.remove('hidden');
+            let html = '<ul class="list-disc ml-5">';
+            let subtotal = 0;
+            cart.forEach(it=>{
+                subtotal += it.price * it.qty;
+                html += `<li>${it.qty} x ${it.name} — $${(it.price*it.qty).toFixed(2)}</li>`;
+            });
+            html += '</ul>';
+            contents.innerHTML = html;
+
+            const taxPct = parseFloat(taxInput.value)||0;
+            const disc = parseFloat(discInput.value)||0;
+            const taxAmount = subtotal * (taxPct/100);
+            const total = Math.max(0, subtotal + taxAmount - disc);
+
+            subtotalEl.textContent = '$' + subtotal.toFixed(2);
+            taxAmountEl.textContent = '$' + taxAmount.toFixed(2);
+            discAmountEl.textContent = '$' + Number(disc).toFixed(2);
+            totalEl.textContent = '$' + total.toFixed(2);
+            if(msg) msg.textContent = '';
+        }
+
+        document.addEventListener('DOMContentLoaded', ()=>{
+            // render at load
+            renderHeroCart();
+            // attach buttons
+            const reviewBtn = document.getElementById('heroReviewBtn');
+            const checkoutBtn = document.getElementById('heroCheckoutBtn');
+            const taxInput = document.getElementById('heroTax');
+            const discInput = document.getElementById('heroDiscount');
+            if (taxInput) taxInput.addEventListener('input', renderHeroCart);
+            if (discInput) discInput.addEventListener('input', renderHeroCart);
+            if (reviewBtn) reviewBtn.addEventListener('click', () => {
+                renderHeroCart();
+                // scroll panel into view on small screens
+                const panel = document.getElementById('hero-cart-panel');
+                if(panel) panel.scrollIntoView({behavior:'smooth', block:'center'});
+            });
+            if (checkoutBtn) checkoutBtn.addEventListener('click', ()=>{
+                // go to reservation page for name/email or show confirm modal
+                window.location.href = 'reservation.html';
+            });
+
+            // also re-render when cart changes via other pages (simple interval)
+            setInterval(renderHeroCart, 1000);
+        });
+    </script>
+    <style>
+        .animate-scroll {
+            animation: scroll 25s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-100% / 2)); }
+        }
+    </style>
+     
+</body>
+</html>

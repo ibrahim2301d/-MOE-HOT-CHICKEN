@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moe's Hot Chicken - About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        oswald: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #09090b; color: white; overflow-x: hidden; width: 100%; position: relative; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden w-full relative bg-zinc-950">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-[100] bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2 group">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-lg sm:text-2xl md:text-3xl font-bold tracking-widest text-white uppercase whitespace-nowrap">
+                            MOE'S <span class="text-orange-600 text-xs sm:text-lg md:text-xl">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Home</a>
+                    <a href="menu.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Menu</a>
+                    <a href="about.html" class="text-sm font-bold uppercase tracking-wide transition-colors text-orange-600">About</a>
+                    <a href="gallery.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Gallery</a>
+                    <a href="contact.html" class="text-sm font-bold uppercase tracking-wide transition-colors hover:text-orange-500 text-zinc-300">Contact</a>
+                    
+                    <a href="reservation.html" class="ml-4 px-6 py-2.5 bg-orange-600 text-white text-sm font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors flex items-center gap-2">
+                        Order Now
+                    </a>
+                </nav>
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="mobile-menu-btn" class="text-white hover:text-orange-500 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-zinc-800">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="index.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Home</a>
+                <a href="menu.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Menu</a>
+                <a href="about.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-orange-600 bg-zinc-900">About</a>
+                <a href="gallery.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Gallery</a>
+                <a href="contact.html" class="block px-3 py-3 text-base font-bold uppercase transition-colors text-zinc-300 hover:bg-zinc-900 hover:text-white">Contact</a>
+                <div class="pt-4">
+                    <a href="reservation.html" class="block w-full text-center px-6 py-3 bg-orange-600 text-white font-bold uppercase tracking-widest hover:bg-orange-500 transition-colors">
+                        Order Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="pt-16 bg-zinc-950 min-min-h-[100dvh] text-white">
+        <!-- Hero Section -->
+        <section class="relative h-[60vh] flex items-center justify-center mt-0">
+            <div class="absolute inset-0 z-0 bg-black">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1374&auto=format&fit=crop" class="object-cover w-full h-full opacity-50" alt="Restaurant interior" />
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
+            </div>
+            <div class="relative z-10 text-center text-white px-4">
+                <h1 class="font-oswald text-5xl md:text-6xl lg:text-8xl font-bold mb-4 tracking-widest uppercase text-white drop-shadow-xl">Our <span class="text-orange-600 block md:inline">Story</span></h1>
+                <p class="text-lg md:text-xl font-bold tracking-wide max-w-2xl mx-auto text-zinc-300 uppercase">
+                    Born from a passion for bold, authentic flavors.
+                </p>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center gap-16">
+                    <div class="w-full md:w-1/2 relative h-[700px]">
+                        <img src="kitchen.webp" alt="Chef frying chicken" class="object-cover w-full h-full ring-2 ring-zinc-800" />
+                        <div class="absolute -bottom-8 -right-8 w-64 h-64 bg-orange-600/20 blur-3xl rounded-full"></div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <div class="flex items-center gap-3 mb-6 text-orange-600">
+                            <i data-lucide="flame" class="w-8 h-8"></i>
+                            <span class="font-oswald tracking-widest font-bold uppercase text-xl">Our Approach</span>
+                        </div>
+                        <h2 class="font-oswald text-4xl md:text-5xl font-bold tracking-wider uppercase mb-8 text-white">How It Started</h2>
+                        <div class="space-y-6 text-zinc-400 text-lg leading-relaxed font-medium">
+                            <p>
+What began as a simple passion for authentic Nashville Hot Chicken quickly turned into something much bigger.                            </p>
+                            <p>
+Years ago, our founder set out on a mission to create the perfect balance of heat, flavor, and quality. After countless recipe experiments and endless taste tests, the signature spice blend that defines our chicken today was born.                            </p>
+                            <p class="text-white font-bold italic border-l-4 border-orange-600 pl-4 py-2 my-8">
+Every piece of chicken is prepared with the same commitment to quality that inspired us from day one. We use fresh, never-frozen chicken, marinated for 24 hours, hand-breaded to order, and cooked until perfectly golden and crispy before being finished with our signature seasoned oil.                            </p>
+                            <p>
+For us, great food is about more than spice. It is about sharing good moments, bringing people together, and serving every meal with genuine care                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+           <footer class="bg-black border-t border-zinc-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="index.html" class="flex items-center gap-2 group mb-6">
+                        <i data-lucide="flame" class="w-6 h-6 md:w-8 md:h-8 text-orange-600 group-hover:scale-110 transition-transform"></i>
+                        <div class="font-oswald text-3xl text-white font-bold tracking-widest uppercase">
+                            MOE'S <span class="text-orange-600 text-xl block mt-1">HOT CHICKEN</span>
+                        </div>
+                    </a>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+                        Authentic Nashville style hot chicken. Fire up your taste buds!
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-zinc-400 hover:text-orange-600 transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Explore</h3>
+                    <ul class="space-y-4">
+                        <li><a href="menu.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Menu</a></li>
+                        <li><a href="about.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Our Story</a></li>
+                        <li><a href="gallery.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Gallery</a></li>
+                        <li><a href="contact.html" class="text-zinc-400 hover:text-orange-500 text-sm font-bold uppercase transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Visit Us</h3>
+                    <ul class="space-y-4 text-zinc-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-orange-600 shrink-0 mt-0.5"></i>
+                            <span>Sport On, 3 Block, near Bagh Ibn E Qasim, Block 3 Clifton, Karachi, 75600, Pakistan<br />
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>03028996999</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-orange-600 shrink-0"></i>
+                            <span>moeshotchicken@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-oswald text-xl font-bold text-white tracking-widest uppercase mb-6">Hours</h3>
+                    <ul class="space-y-2 text-zinc-400 text-sm">
+                        <li class="flex justify-between border-b border-zinc-800 pb-2">                                                    <li class="flex justify-between border-b border-zinc-800 pb-2 pt-2">
+
+                            <span>Mon</span>
+                            <span>Closed</span>
+                        </li>                                     
+                            <li class="flex justify-between pt-2">
+
+                            <span>Tuesday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Wednesday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Thursday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Friday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Saturday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                        <li class="flex justify-between pt-2">
+                            <span>Sunday</span>
+                            <span>11am - 12am</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-zinc-900 text-center text-zinc-500 text-xs uppercase tracking-wide">
+                <p>&copy; 2026 Moe's Hot Chicken. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
